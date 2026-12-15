@@ -215,6 +215,53 @@
       "title": "Projelerim",
       "empty": "Henüz hiç proje oluşturmadınız."
     },
+    "form": {
+      "createTitle": "Yeni proje oluştur",
+      "editTitle": "Projeyi düzenle",
+      "projectName": "Proje adı",
+      "description": "Proje açıklaması",
+      "summary": "Kısa özet",
+      "maxTeamSize": "Maksimum ekip büyüklüğü",
+      "requiredSkills": "Gerekli beceriler",
+      "requiredSkillsHint": "Becerileri virgülle ayırın (örn. React, TypeScript).",
+      "category": "Kategori",
+      "placeholders": {
+        "projectName": "Projenizin adını yazın",
+        "description": "Projenizi ayrıntılı anlatın",
+        "summary": "Projenin kısa özeti",
+        "maxTeamSize": "örn. 5",
+        "requiredSkills": "örn. React, TypeScript",
+        "category": "örn. Yazılım Geliştirme"
+      },
+      "createSubmit": "Projeyi oluştur",
+      "editSubmit": "Değişiklikleri kaydet",
+      "submitting": "Kaydediliyor...",
+      "cancel": "İptal",
+      "errors": {
+        "projectNameRequired": "Proje adı zorunludur",
+        "projectNameTooShort": "Proje adı en az 3 karakter olmalıdır",
+        "projectNameTooLong": "Proje adı en fazla 100 karakter olabilir",
+        "descriptionRequired": "Açıklama zorunludur",
+        "descriptionTooShort": "Açıklama en az 10 karakter olmalıdır",
+        "descriptionTooLong": "Açıklama en fazla 2000 karakter olabilir",
+        "summaryTooShort": "Özet en az 3 karakter olmalıdır",
+        "summaryTooLong": "Özet en fazla 250 karakter olabilir",
+        "maxTeamSizeInvalid": "Geçerli bir ekip büyüklüğü girin",
+        "maxTeamSizeTooSmall": "Ekip büyüklüğü en az 1 olmalıdır"
+      }
+    },
+    "createdTitle": "Proje oluşturuldu",
+    "createdDescription": "Projeniz başarıyla oluşturuldu.",
+    "updatedTitle": "Proje güncellendi",
+    "updatedDescription": "Proje değişiklikleri kaydedildi.",
+    "deleteProject": {
+      "button": "Projeyi sil",
+      "dialogTitle": "Projeyi silmek istiyor musunuz?",
+      "dialogDescription": "Bu işlem geri alınamaz. Proje kalıcı olarak silinecektir.",
+      "confirmButton": "Evet, sil",
+      "successTitle": "Proje silindi",
+      "successDescription": "Proje başarıyla silindi."
+    },
     "applications": {
       "approvedTitle": "Başvuru Onaylandı",
       "rejectedTitle": "Başvuru Reddedildi",

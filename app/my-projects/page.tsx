@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useSession } from '@/lib/hooks/authHooks';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslations } from 'next-intl';
+import Link from 'next/link';
 import { user as userApi } from '@/lib/api';
 import ProjectCard from '@/components/projects/ProjectCard';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -35,9 +36,17 @@ export default function MyProjectsPage() {
 
   return (
     <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-8">
-        {t('title')}
-      </h1>
+      <div className="mb-8 flex items-center justify-between gap-4">
+        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+          {t('title')}
+        </h1>
+        <Link
+          href="/my-projects/new"
+          className="inline-block shrink-0 rounded-lg bg-[var(--color-btn-primary)] px-4 py-2 text-[var(--color-text-inverse)] hover:bg-[var(--color-btn-primary-hover)]"
+        >
+          {t('create')}
+        </Link>
+      </div>
 
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

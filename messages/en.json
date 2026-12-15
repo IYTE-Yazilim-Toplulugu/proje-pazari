@@ -215,6 +215,53 @@
       "title": "My Projects",
       "empty": "You haven't created any projects yet."
     },
+    "form": {
+      "createTitle": "Create a new project",
+      "editTitle": "Edit project",
+      "projectName": "Project name",
+      "description": "Project description",
+      "summary": "Summary",
+      "maxTeamSize": "Maximum team size",
+      "requiredSkills": "Required skills",
+      "requiredSkillsHint": "Separate skills with commas (e.g. React, TypeScript).",
+      "category": "Category",
+      "placeholders": {
+        "projectName": "Enter your project name",
+        "description": "Describe your project in detail",
+        "summary": "A short summary of the project",
+        "maxTeamSize": "e.g. 5",
+        "requiredSkills": "e.g. React, TypeScript",
+        "category": "e.g. Software Development"
+      },
+      "createSubmit": "Create project",
+      "editSubmit": "Save changes",
+      "submitting": "Saving...",
+      "cancel": "Cancel",
+      "errors": {
+        "projectNameRequired": "Project name is required",
+        "projectNameTooShort": "Project name must be at least 3 characters",
+        "projectNameTooLong": "Project name must be at most 100 characters",
+        "descriptionRequired": "Description is required",
+        "descriptionTooShort": "Description must be at least 10 characters",
+        "descriptionTooLong": "Description must be at most 2000 characters",
+        "summaryTooShort": "Summary must be at least 3 characters",
+        "summaryTooLong": "Summary must be at most 250 characters",
+        "maxTeamSizeInvalid": "Enter a valid team size",
+        "maxTeamSizeTooSmall": "Team size must be at least 1"
+      }
+    },
+    "createdTitle": "Project created",
+    "createdDescription": "Your project was created successfully.",
+    "updatedTitle": "Project updated",
+    "updatedDescription": "Your project changes were saved.",
+    "deleteProject": {
+      "button": "Delete project",
+      "dialogTitle": "Delete this project?",
+      "dialogDescription": "This action cannot be undone. The project will be permanently deleted.",
+      "confirmButton": "Yes, delete",
+      "successTitle": "Project deleted",
+      "successDescription": "The project was deleted successfully."
+    },
     "applications": {
       "approvedTitle": "Application Approved",
       "rejectedTitle": "Application Rejected",

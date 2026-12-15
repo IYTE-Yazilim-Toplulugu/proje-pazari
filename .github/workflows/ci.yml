@@ -25,6 +25,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # Production dependencies only; dev tooling advisories are handled by Dependabot PRs.
+      - run: npm audit --omit=dev --audit-level=high
       - run: npx eslint .
       - run: npx tsc --noEmit
       - run: npx jest --ci --coverage

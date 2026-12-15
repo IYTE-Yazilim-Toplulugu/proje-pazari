@@ -1,21 +1,25 @@
 "use client";
 
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import StructuredData from '@/components/seo/StructuredData';
 import ApplicationsList from '@/components/projects/ApplicationsList';
+import ProjectForm from '@/components/projects/ProjectForm';
+import ConfirmDialog from '@/components/shared/ConfirmDialog';
 import { useToast } from '@/lib/hooks/useToast';
 import { useApiError } from '@/lib/hooks/useApiError';
 import { useSession } from '@/lib/hooks/authHooks';
 import {
+  useDeleteProject,
   useProjectApplications,
   useProjectDetail,
   useUpdateApplicationStatus,
+  useUpdateProject,
   useUpdateProjectStatus,
 } from '@/lib/hooks/projectHooks';
 import { ProjectApplicationStatusEnum, ProjectStatusEnum } from '@/lib/models';
-import type { ProjectApplicationStatus, ProjectStatus } from '@/lib/models';
+import type { ProjectApplicationStatus, ProjectForm as ProjectFormValues, ProjectStatus } from '@/lib/models';
 
 type ProjectDetailClientProps = {
   projectId: string;
@@ -45,6 +49,10 @@ export default function ProjectDetailClient({ projectId }: ProjectDetailClientPr
 
   const reviewMutation = useUpdateApplicationStatus(projectId);
   const statusMutation = useUpdateProjectStatus(projectId);
+  const updateMutation = useUpdateProject();
+  const deleteMutation = useDeleteProject();
+  const [isEditing, setIsEditing] = useState(false);
+  const [showDeleteDialog, setShowDeleteDialog] = useState(false);
 
   const handleReview = async (
     applicationId: string,
@@ -58,6 +66,27 @@ export default function ProjectDetailClient({ projectId }: ProjectDetailClientPr
           : t('applications.rejectedTitle'),
         t('applications.updateDescription'),
       );
+    } catch (mutationError) {
+      handleError(mutationError);
+    }
+  };
+
+  const handleUpdate = async (values: ProjectFormValues) => {
+    try {
+      await updateMutation.mutateAsync({ projectId, payload: values });
+      success(t('updatedTitle'), t('updatedDescription'));
+      setIsEditing(false);
+    } catch (mutationError) {
+      handleError(mutationError);
+    }
+  };
+
+  const handleDelete = async () => {
+    setShowDeleteDialog(false);
+    try {
+      await deleteMutation.mutateAsync(projectId);
+      success(t('deleteProject.successTitle'), t('deleteProject.successDescription'));
+      router.push('/my-projects');
     } catch (mutationError) {
       handleError(mutationError);
     }
@@ -134,6 +163,21 @@ export default function ProjectDetailClient({ projectId }: ProjectDetailClientPr
           </button>
 
           <div className="mb-6 rounded-lg bg-white p-8 shadow-md dark:bg-gray-800">
+            {isEditing ? (
+              <div>
+                <h2 className="mb-6 text-2xl font-bold text-gray-900 dark:text-white">
+                  {t('form.editTitle')}
+                </h2>
+                <ProjectForm
+                  initialValues={project}
+                  onSubmit={handleUpdate}
+                  onCancel={() => setIsEditing(false)}
+                  isSubmitting={updateMutation.isPending}
+                  submitLabel={t('form.editSubmit')}
+                />
+              </div>
+            ) : (
+              <>
             <div className="mb-6 flex items-start justify-between">
               <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{project.projectName}</h1>
               <select
@@ -151,6 +195,22 @@ export default function ProjectDetailClient({ projectId }: ProjectDetailClientPr
                   </option>
                 ))}
               </select>
+            </div>
+
+            <div className="mb-6 flex gap-3">
+              <button
+                onClick={() => setIsEditing(true)}
+                className="rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 px-3 py-1 text-sm font-medium text-gray-900 dark:text-white hover:bg-gray-100 dark:hover:bg-gray-600"
+              >
+                {t('form.editTitle')}
+              </button>
+              <button
+                onClick={() => setShowDeleteDialog(true)}
+                disabled={deleteMutation.isPending}
+                className="rounded-lg bg-red-600 px-3 py-1 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
+                {t('deleteProject.button')}
+              </button>
             </div>
 
             <div className="mb-10">
@@ -188,9 +248,21 @@ export default function ProjectDetailClient({ projectId }: ProjectDetailClientPr
                 />
               )}
             </div>
+              </>
+            )}
           </div>
         </div>
       </div>
+
+      <ConfirmDialog
+        open={showDeleteDialog}
+        onOpenChange={setShowDeleteDialog}
+        title={t('deleteProject.dialogTitle')}
+        description={t('deleteProject.dialogDescription')}
+        onConfirm={handleDelete}
+        confirmText={t('deleteProject.confirmButton')}
+        variant="destructive"
+      />
     </>
   );
 }

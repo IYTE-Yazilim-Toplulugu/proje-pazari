@@ -26,8 +26,7 @@ const pairs: Array<[string, string, ZodObject<ZodRawShape>, string[]]> = [
     ['MApplicationMessage', 'ApplicationMessageDto', MApplicationMessage, []],
     ['MApplicationMessagePage', 'PagedResponseApplicationMessageDto', MApplicationMessagePage, []],
     ['RefreshResultSchema', 'RefreshTokenResult', RefreshResultSchema, []],
-    // `codes` is never sent by the backend; it is removed together with its use in base.ts (WP3)
-    ['BasicResponseSchema', 'ApiResponse', BasicResponseSchema, ['codes']],
+    ['BasicResponseSchema', 'ApiResponse', BasicResponseSchema, []],
 ];
 
 describe('frontend models match the backend OpenAPI document', () => {

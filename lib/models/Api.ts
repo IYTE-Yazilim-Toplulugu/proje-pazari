@@ -65,7 +65,6 @@ export const BasicResponseSchema = z.object({
     // Accept any string so an errorCode the frontend doesn't know yet never
     // crashes parsing — branching logic falls back to a generic message.
     errorCode: z.string().optional(),
-    codes: z.record(z.string(), z.number()).optional(),
     message: z.string().optional(),
     timestamp: z.string().optional(),
 });

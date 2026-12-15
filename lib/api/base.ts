@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import Cookies from 'js-cookie';
-import { refreshToken } from './auth';
+import { refreshSessionAction } from '../auth/refresh';
 import { BasicResponseSchema, DataResponseSchema, ResponseCode, ResponseCodeSchema } from '../models/Api';
 
 // axios implementation commented out
@@ -25,7 +25,6 @@ import { BasicResponseSchema, DataResponseSchema, ResponseCode, ResponseCodeSche
 let isRefreshing = false;
 type QueueEntry = { resolve: (token: string) => void; reject: (err: unknown) => void };
 const refreshQueue: QueueEntry[] = [];
-const AUTH_COOKIE_EXPIRES_DAYS = 30;
 
 function drainQueue(token: string) {
     refreshQueue.splice(0).forEach(({ resolve }) => resolve(token));
@@ -42,19 +41,12 @@ export class ApiError extends Error {
     readonly code: ResponseCode;
     /** Stable, granular machine-readable error identifier — branch on this. */
     readonly errorCode?: string;
-    readonly details?: Record<string, number>;
 
-    constructor(
-        message: string,
-        code: ResponseCode,
-        errorCode?: string,
-        details?: Record<string, number>
-    ) {
+    constructor(message: string, code: ResponseCode, errorCode?: string) {
         super(message);
         this.name = 'ApiError';
         this.code = code;
         this.errorCode = errorCode;
-        this.details = details;
     }
 }
 
@@ -90,8 +82,7 @@ export async function handleResponse<T extends z.ZodTypeAny>(
         throw new ApiError(
             parsedResponse.message || 'An API error occurred.',
             parsedResponse.code,
-            parsedResponse.errorCode,
-            parsedResponse.codes
+            parsedResponse.errorCode
         );
     }
 
@@ -233,31 +224,17 @@ async function http(endpoint: string, options: RequestInit, signal?: AbortSignal
 
     // 2. If the request fails with a 401, try to refresh the token
     if (response.status === 401 && !isAuthEndpoint) {
-        console.log('Access token expired or did not authenticate. Attempting to refresh...');
-        const currentToken = Cookies.get('authToken');
-        const currentRefreshToken = Cookies.get('refreshToken');
-
-        // A guest's session probe is an expected 401, not an expired session.
+        // The refresh token is an httpOnly cookie, so the access token is the only session
+        // marker visible here. Without one the caller is a guest: an expected 401.
         // Protected pages own their guest guards.
-        if (!currentToken && !currentRefreshToken) return response;
+        if (!Cookies.get('authToken')) return response;
+        console.log('Access token expired or did not authenticate. Attempting to refresh...');
 
         const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
         const isPublicRoute = [
             '/', '/login', '/register', '/register/complete', '/verify-email',
             '/forgot-password', '/reset-password', '/terms', '/privacy',
         ].includes(pathname) || pathname === '/projects' || pathname.startsWith('/projects/');
-
-        if (!currentToken || !currentRefreshToken) {
-            Cookies.remove('authToken', { path: '/' });
-            Cookies.remove('refreshToken', { path: '/' });
-            if (typeof window !== 'undefined') {
-                window.dispatchEvent(new CustomEvent('auth:session-expired'));
-                if (!isPublicRoute) {
-                    setTimeout(() => { window.location.href = '/login'; }, 1500);
-                }
-            }
-            return response;
-        }
 
         // 3. If a refresh is already in flight, queue this request and wait
         if (isRefreshing) {
@@ -271,40 +248,24 @@ async function http(endpoint: string, options: RequestInit, signal?: AbortSignal
         isRefreshing = true;
 
         try {
-            // 4. Call the refresh endpoint (only one request will reach here)
-            const refreshResponse = await refreshToken({
-                refreshToken: currentRefreshToken,
-            });
-
-            if (!refreshResponse.data?.accessToken || !refreshResponse.data?.refreshToken) {
-                throw new Error('Refresh response is missing tokens');
+            // 4. Refresh on the server (only one request will reach here). The server action
+            //    sends the httpOnly refresh cookie to the backend and stores the new cookies.
+            const refreshed = await refreshSessionAction();
+            if (!refreshed) {
+                throw new Error('Session could not be refreshed');
             }
 
-            // 5. Store the new tokens using js-cookie for client-side access
-            Cookies.set('authToken', refreshResponse.data.accessToken, {
-                path: '/',
-                expires: AUTH_COOKIE_EXPIRES_DAYS,
-                sameSite: 'lax',
-                secure: process.env.NODE_ENV === 'production',
-            });
-            Cookies.set('refreshToken', refreshResponse.data.refreshToken, {
-                path: '/',
-                expires: AUTH_COOKIE_EXPIRES_DAYS,
-                sameSite: 'lax',
-                secure: process.env.NODE_ENV === 'production',
-            });
-
             console.log('Token refreshed successfully. Retrying original request...');
-            drainQueue(refreshResponse.data.accessToken);
-            // 6. Retry the original request with the new token
-            response = await makeRequest(refreshResponse.data.accessToken);
+            drainQueue(refreshed.accessToken);
+            // 5. Retry the original request with the new token
+            response = await makeRequest(refreshed.accessToken);
         } catch (error) {
             console.error('Failed to refresh token. Logging out.', error);
             rejectQueue(error);
-            // If refresh fails, the session is invalid. Clear cookies using js-cookie
+            // The server action already cleared both cookies; drop the readable one locally too
+            // in case the action itself could not be reached.
             Cookies.remove('authToken', { path: '/' });
-            Cookies.remove('refreshToken', { path: '/' });
-            
+
             if (typeof window !== 'undefined') {
                 window.dispatchEvent(new CustomEvent('auth:session-expired'));
                 // Clear expired session data on every route, but let public

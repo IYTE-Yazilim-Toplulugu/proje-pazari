@@ -21,10 +21,6 @@ export const RegisterRequestSchema = z.object({
     password: z.string().optional(),
 });
 
-export const RefreshTokenRequestSchema = z.object({
-    refreshToken: z.string(),
-});
-
 // --- Status Enums ---
 
 export const RegisterStatusSchema = z.enum({
@@ -106,5 +102,4 @@ export const createRegisterFormSchema = (t: (key: string) => string) =>
 export type LoginRequest = z.infer<typeof LoginRequestSchema>;
 export type LogoutRequest = z.infer<typeof LogoutRequestSchema>;
 export type RegisterRequest = z.infer<typeof RegisterRequestSchema>;
-export type RefreshTokenRequest = z.infer<typeof RefreshTokenRequestSchema>;
 export type RegisterForm = z.infer<typeof RegisterFormSchema>;

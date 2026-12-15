@@ -13,8 +13,6 @@ const customJestConfig = {
   testPathIgnorePatterns: [
     '/node_modules/',
     '/.next/',
-    '/lib/models/__test__/',
-    '/lib/hooks/__test__/',
     // Playwright specs — they import @playwright/test, which cannot load under
     // jsdom. Run them with `npx playwright test`, not Jest.
     '/tests/e2e/',

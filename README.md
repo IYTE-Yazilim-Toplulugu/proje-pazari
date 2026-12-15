@@ -205,6 +205,21 @@ npm run test:watch   # Run tests in watch mode
 npm run test:coverage # Generate coverage report
 ```
 
+## 🔌 API contract
+
+`lib/api/openapi.json` is the backend's OpenAPI document; `lib/api/schema.d.ts` is generated from
+it. To update after a backend change, download the `openapi` artifact from the backend's
+*PR Validation* run (or run the backend's `OpenApiExportTest`, which writes `build/openapi.json`),
+copy it over `lib/api/openapi.json` and run:
+
+```bash
+npm run api:types
+npx jest lib/api/__tests__/contract.test.ts
+```
+
+The contract test fails when a frontend model reads a field the backend does not return. CI also
+fails when `schema.d.ts` is out of date.
+
 ## 🔐 Environment Variables
 
 Create `.env.local` for local development:

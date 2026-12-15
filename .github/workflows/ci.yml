@@ -25,6 +25,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: API types are generated from lib/api/openapi.json
+        run: npm run api:types && git diff --exit-code lib/api/schema.d.ts
       - run: npx eslint .
       - run: npx tsc --noEmit
       - run: npx jest --ci --coverage

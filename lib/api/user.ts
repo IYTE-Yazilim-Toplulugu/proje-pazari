@@ -36,10 +36,10 @@ export const updateUserLanguage = (preferredLanguage: 'tr' | 'en') =>
     updateUser({ preferredLanguage });
 
 /** [POST] /api/v1/users/me/profile-picture - Uploads a new profile picture for the authenticated user. */
-export const updateProfilePicture = (file: File) => {
+export const updateProfilePicture = (file: File, signal?: AbortSignal) => {
     const formData = new FormData();
     formData.append('file', file);
-    return formDataMutator('/api/v1/users/me/profile-picture', 'post', apiModel.BasicResponseSchema, { arg: formData });
+    return formDataMutator('/api/v1/users/me/profile-picture', 'post', apiModel.BasicResponseSchema, { arg: formData }, signal);
 };
 
 // Response schema for GET /api/v1/users/me/applications

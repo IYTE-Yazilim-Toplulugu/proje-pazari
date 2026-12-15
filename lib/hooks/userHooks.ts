@@ -27,7 +27,7 @@ export const useUploadProfilePicture = () => {
     const { handleError } = useApiError();
 
     return useMutation({
-        mutationFn: user.updateProfilePicture,
+        mutationFn: (file: File) => user.updateProfilePicture(file),
         // Returned so mutateAsync settles only after the new picture is refetched.
         onSuccess: () => Promise.all([
             queryClient.invalidateQueries({ queryKey: ['session'] }),

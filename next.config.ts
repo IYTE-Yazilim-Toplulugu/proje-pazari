@@ -49,6 +49,16 @@ const configuredApiUrl = (() => {
   }
 })();
 
+// Downloads redirect (302) to presigned URLs on the object store's public origin, which the
+// image optimizer must also accept as a source.
+const configuredFilesUrl = (() => {
+  try {
+    return process.env.NEXT_PUBLIC_FILES_ORIGIN ? new URL(process.env.NEXT_PUBLIC_FILES_ORIGIN) : null;
+  } catch {
+    return null;
+  }
+})();
+
 const isLocalApiHost = configuredApiUrl !== null &&
   ['localhost', '127.0.0.1', '[::1]'].includes(configuredApiUrl.hostname);
 
@@ -72,6 +82,12 @@ const nextConfig: NextConfig = {
         hostname: configuredApiUrl.hostname,
         port: configuredApiUrl.port,
         pathname: '/api/v1/files/**',
+      }] : []),
+      ...(configuredFilesUrl ? [{
+        protocol: configuredFilesUrl.protocol.replace(':', '') as 'http' | 'https',
+        hostname: configuredFilesUrl.hostname,
+        port: configuredFilesUrl.port,
+        pathname: '/**',
       }] : []),
     ],
     // Only a local development API may be fetched over loopback.

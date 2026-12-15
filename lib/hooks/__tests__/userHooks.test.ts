@@ -99,7 +99,8 @@ describe('useUploadProfilePicture', () => {
             await result.current.mutateAsync(file);
         });
 
-        expect(updateProfilePictureMock).toHaveBeenCalledWith(file, expect.anything());
+        // Only the file: React Query's mutation context must not reach the API call as `signal`.
+        expect(updateProfilePictureMock).toHaveBeenCalledWith(file);
         expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['session'] });
         expect(invalidateSpy).toHaveBeenCalledWith({ queryKey: ['currentUser'] });
         expect(handleError).not.toHaveBeenCalled();

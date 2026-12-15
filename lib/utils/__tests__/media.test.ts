@@ -93,4 +93,8 @@ describe('resolveMediaUrl', () => {
     it.each([undefined, null, ''])('returns undefined for %p', (value) => {
         expect(resolveMediaUrl(value)).toBeUndefined();
     });
+
+    it('keeps protocol-relative URLs absolute instead of treating them as storage paths', () => {
+        expect(resolveMediaUrl('//cdn.example.com/a.png')).toBe('//cdn.example.com/a.png');
+    });
 });

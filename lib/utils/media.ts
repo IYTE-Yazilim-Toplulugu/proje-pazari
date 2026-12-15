@@ -15,6 +15,8 @@ const FILES_ROUTE = 'api/v1/files';
 export function resolveMediaUrl(value?: string | null): string | undefined {
     if (!value) return undefined;
     if (/^https?:\/\//i.test(value)) return value;
+    // Protocol-relative URLs (//cdn.example/x) are absolute too; never treat them as storage paths.
+    if (value.startsWith('//')) return value;
 
     const apiBaseUrl = (process.env.NEXT_PUBLIC_API_BASE_URL || '').replace(/\/+$/, '');
     const path = value.replace(/^\/+/, '');

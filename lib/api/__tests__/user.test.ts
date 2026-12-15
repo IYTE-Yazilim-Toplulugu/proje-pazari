@@ -87,6 +87,7 @@ describe('User API Functions', () => {
         'post',
         expect.any(Object),
         { arg: expect.any(FormData) },
+        undefined,
       );
       const sentFormData = (formDataMutator as jest.Mock).mock.calls[0][3].arg as FormData;
       expect(sentFormData.get('file')).toBe(file);

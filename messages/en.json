@@ -319,16 +319,110 @@
     "serverError": "A server error occurred"
   },
   "admin": {
+    "title": "Admin Panel",
+    "tabsLabel": "Admin panel sections",
     "featureFlags": "Admin Panel - Feature Flags",
     "enabled": "Enabled",
     "disabled": "Disabled",
     "updating": "Updating...",
+    "toggleFeature": "Toggle the {key} feature flag",
     "notAuthorized": "You are not authorized to view this page.",
     "verifyingAccess": "Verifying access...",
     "loadingFeatures": "Loading feature flags...",
     "errorFetching": "Error fetching features: {message}",
     "featureUpdateErrorTitle": "Feature flag update failed",
-    "featureUpdateErrorDescription": "Please try updating the feature flag again."
+    "featureUpdateErrorDescription": "Please try updating the feature flag again.",
+    "tabs": {
+      "featureFlags": "Feature Flags"
+    },
+    "pagination": {
+      "prev": "Previous",
+      "next": "Next",
+      "page": "Page {current} of {total}"
+    },
+    "flagged": {
+      "title": "Content Reports",
+      "loading": "Loading reports...",
+      "empty": "No reports found.",
+      "errorFetching": "Failed to fetch reports: {message}",
+      "filterLabel": "Status",
+      "allStatuses": "All Statuses",
+      "status": {
+        "PENDING": "Pending",
+        "APPROVED": "Approved",
+        "REMOVED": "Removed"
+      },
+      "columns": {
+        "contentType": "Content Type",
+        "content": "Content",
+        "reason": "Reason",
+        "reportedBy": "Reported By",
+        "status": "Status",
+        "createdAt": "Date",
+        "actions": "Actions"
+      },
+      "approve": "Approve",
+      "remove": "Remove",
+      "approveAction": "Approve the {id} content report",
+      "removeAction": "Remove the {id} content report",
+      "approveConfirmTitle": "Approve this report?",
+      "approveConfirmDescription": "The {id} content report will be approved.",
+      "removeConfirmTitle": "Remove this content?",
+      "removeConfirmDescription": "The {id} content report will be removed. This action cannot be undone."
+    },
+    "users": {
+      "title": "Users",
+      "loading": "Loading users...",
+      "empty": "No users found.",
+      "errorFetching": "Failed to fetch users: {message}",
+      "searchLabel": "Search",
+      "searchPlaceholder": "Search by name or email...",
+      "active": "Active",
+      "inactive": "Banned",
+      "columns": {
+        "name": "Name",
+        "email": "Email",
+        "roles": "Roles",
+        "status": "Status",
+        "createdAt": "Registered",
+        "actions": "Actions"
+      },
+      "ban": "Ban",
+      "unban": "Unban",
+      "banAction": "Ban {name}",
+      "unbanAction": "Unban {name}",
+      "banConfirmTitle": "Ban this user?",
+      "banConfirmDescription": "{name} will be banned and their account deactivated.",
+      "revokeSessions": "End Sessions",
+      "revokeSessionsAction": "End sessions for {name}",
+      "revokeSessionsConfirmTitle": "End this user's sessions?",
+      "revokeSessionsConfirmDescription": "All sessions for {name} will be ended."
+    },
+    "projects": {
+      "title": "Projects",
+      "loading": "Loading projects...",
+      "empty": "No projects found.",
+      "errorFetching": "Failed to fetch projects: {message}",
+      "status": {
+        "DRAFT": "Draft",
+        "OPEN": "Open",
+        "IN_PROGRESS": "In Progress",
+        "COMPLETED": "Completed",
+        "CANCELLED": "Cancelled"
+      },
+      "columns": {
+        "title": "Project",
+        "owner": "Owner",
+        "status": "Status",
+        "category": "Category",
+        "createdAt": "Created",
+        "actions": "Actions"
+      },
+      "delete": "Remove",
+      "deleteAction": "Remove the {title} project",
+      "deleteConfirmTitle": "Remove this project?",
+      "deleteConfirmDescription": "{title} will be permanently removed. This action cannot be undone."
+    }
   },
   "apiStatus": {
     "title": "API Status",

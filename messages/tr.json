@@ -319,16 +319,110 @@
     "serverError": "Sunucu hatası oluştu"
   },
   "admin": {
+    "title": "Yönetici Paneli",
+    "tabsLabel": "Yönetici panosu bölümleri",
     "featureFlags": "Yönetici Paneli - Özellik Bayrakları",
     "enabled": "Aktif",
     "disabled": "Devre Dışı",
     "updating": "Güncelleniyor...",
+    "toggleFeature": "{key} özellik bayrağını aç/kapat",
     "notAuthorized": "Bu sayfayı görüntüleme yetkiniz yok.",
     "verifyingAccess": "Erişim doğrulanıyor...",
     "loadingFeatures": "Özellik bayrakları yükleniyor...",
     "errorFetching": "Özellikler alınırken hata oluştu: {message}",
     "featureUpdateErrorTitle": "Özellik bayrağı güncellenemedi",
-    "featureUpdateErrorDescription": "Lütfen özellik bayrağını tekrar güncellemeyi deneyin."
+    "featureUpdateErrorDescription": "Lütfen özellik bayrağını tekrar güncellemeyi deneyin.",
+    "tabs": {
+      "featureFlags": "Özellik Bayrakları"
+    },
+    "pagination": {
+      "prev": "Önceki",
+      "next": "Sonraki",
+      "page": "Sayfa {current} / {total}"
+    },
+    "flagged": {
+      "title": "İçerik Şikâyetleri",
+      "loading": "Şikâyetler yükleniyor...",
+      "empty": "Şikâyet bulunmuyor.",
+      "errorFetching": "Şikâyetler alınırken hata oluştu: {message}",
+      "filterLabel": "Durum",
+      "allStatuses": "Tüm Durumlar",
+      "status": {
+        "PENDING": "Beklemede",
+        "APPROVED": "Onaylandı",
+        "REMOVED": "Kaldırıldı"
+      },
+      "columns": {
+        "contentType": "İçerik Türü",
+        "content": "İçerik",
+        "reason": "Neden",
+        "reportedBy": "Bildiren",
+        "status": "Durum",
+        "createdAt": "Tarih",
+        "actions": "İşlemler"
+      },
+      "approve": "Onayla",
+      "remove": "Kaldır",
+      "approveAction": "{id} içerik şikâyetini onayla",
+      "removeAction": "{id} içerik şikâyetini kaldır",
+      "approveConfirmTitle": "Şikâyeti onaylamak istiyor musunuz?",
+      "approveConfirmDescription": "{id} içerik şikâyeti onaylanacak.",
+      "removeConfirmTitle": "İçeriği kaldırmak istiyor musunuz?",
+      "removeConfirmDescription": "{id} içerik şikâyeti kaldırılacak. Bu işlem geri alınamaz."
+    },
+    "users": {
+      "title": "Kullanıcılar",
+      "loading": "Kullanıcılar yükleniyor...",
+      "empty": "Kullanıcı bulunmuyor.",
+      "errorFetching": "Kullanıcılar alınırken hata oluştu: {message}",
+      "searchLabel": "Ara",
+      "searchPlaceholder": "Ad veya e-posta ara...",
+      "active": "Aktif",
+      "inactive": "Engelli",
+      "columns": {
+        "name": "Ad Soyad",
+        "email": "E-posta",
+        "roles": "Roller",
+        "status": "Durum",
+        "createdAt": "Kayıt Tarihi",
+        "actions": "İşlemler"
+      },
+      "ban": "Engelle",
+      "unban": "Engeli Kaldır",
+      "banAction": "{name} kullanıcısını engelle",
+      "unbanAction": "{name} kullanıcısının engelini kaldır",
+      "banConfirmTitle": "Kullanıcıyı engellemek istiyor musunuz?",
+      "banConfirmDescription": "{name} engellenecek ve hesabı devre dışı bırakılacak.",
+      "revokeSessions": "Oturumları Sonlandır",
+      "revokeSessionsAction": "{name} kullanıcısının oturumlarını sonlandır",
+      "revokeSessionsConfirmTitle": "Kullanıcının oturumlarını sonlandırmak istiyor musunuz?",
+      "revokeSessionsConfirmDescription": "{name} kullanıcısının tüm oturumları sonlandırılacak."
+    },
+    "projects": {
+      "title": "Projeler",
+      "loading": "Projeler yükleniyor...",
+      "empty": "Proje bulunmuyor.",
+      "errorFetching": "Projeler alınırken hata oluştu: {message}",
+      "status": {
+        "DRAFT": "Taslak",
+        "OPEN": "Açık",
+        "IN_PROGRESS": "Devam Ediyor",
+        "COMPLETED": "Tamamlandı",
+        "CANCELLED": "İptal Edildi"
+      },
+      "columns": {
+        "title": "Proje",
+        "owner": "Sahip",
+        "status": "Durum",
+        "category": "Kategori",
+        "createdAt": "Oluşturma Tarihi",
+        "actions": "İşlemler"
+      },
+      "delete": "Kaldır",
+      "deleteAction": "{title} projesini kaldır",
+      "deleteConfirmTitle": "Projeyi kaldırmak istiyor musunuz?",
+      "deleteConfirmDescription": "{title} kalıcı olarak kaldırılacak. Bu işlem geri alınamaz."
+    }
   },
   "apiStatus": {
     "title": "API Durumu",

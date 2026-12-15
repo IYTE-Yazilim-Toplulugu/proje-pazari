@@ -17,6 +17,9 @@ COPY . .
 # NEXT_PUBLIC_* vars are inlined at build time — pass them as build args
 ARG NEXT_PUBLIC_API_BASE_URL=http://localhost:8080
 ENV NEXT_PUBLIC_API_BASE_URL=$NEXT_PUBLIC_API_BASE_URL
+# Public origin of uploaded files (object storage), allowed in the CSP img-src/connect-src.
+ARG NEXT_PUBLIC_FILES_ORIGIN=
+ENV NEXT_PUBLIC_FILES_ORIGIN=$NEXT_PUBLIC_FILES_ORIGIN
 
 RUN npm run build
 

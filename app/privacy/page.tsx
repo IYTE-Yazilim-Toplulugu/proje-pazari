@@ -1,3 +1,4 @@
+// TODO(insan): KVKK aydınlatma metni hukuk onaylı haliyle buraya gelecek
 export default function PrivacyPage() {
   return (
     <div className="container mx-auto px-4 py-12 max-w-3xl">

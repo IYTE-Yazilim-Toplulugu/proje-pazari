@@ -31,6 +31,8 @@ export default function RegisterPage() {
             lastName: data.lastName,
             email: data.email,
             password: data.password,
+            acceptPrivacyNotice: data.acceptPrivacyNotice,
+            acceptTermsOfUse: data.acceptTermsOfUse,
         });
     };
 
@@ -107,6 +109,56 @@ export default function RegisterPage() {
                             placeholder={t('placeholders.password')}
                         />
                         {errors.passwordConfirm && <p className="form-error">{errors.passwordConfirm.message}</p>}
+                    </div>
+
+                    <div className="form-group mt-3">
+                        <label htmlFor="acceptPrivacyNotice" className="flex items-start">
+                            <input
+                                id="acceptPrivacyNotice"
+                                type="checkbox"
+                                {...register('acceptPrivacyNotice')}
+                                className="mt-1 mr-2 rounded border-gray-300 text-[var(--color-primary)] focus:ring-[var(--color-primary)]"
+                                aria-invalid={errors.acceptPrivacyNotice ? 'true' : 'false'}
+                                aria-describedby={errors.acceptPrivacyNotice ? 'acceptPrivacyNotice-error' : undefined}
+                            />
+                            <span className="text-sm text-gray-700 dark:text-gray-300">
+                                {t.rich('acceptPrivacyNotice', {
+                                    link: (chunks) => (
+                                        <Link href="/privacy" className="text-[var(--color-primary)] hover:text-[var(--color-primary-dark)]">
+                                            {chunks}
+                                        </Link>
+                                    ),
+                                })}
+                            </span>
+                        </label>
+                        {errors.acceptPrivacyNotice && (
+                            <p id="acceptPrivacyNotice-error" className="form-error">{errors.acceptPrivacyNotice.message}</p>
+                        )}
+                    </div>
+
+                    <div className="form-group mt-3">
+                        <label htmlFor="acceptTermsOfUse" className="flex items-start">
+                            <input
+                                id="acceptTermsOfUse"
+                                type="checkbox"
+                                {...register('acceptTermsOfUse')}
+                                className="mt-1 mr-2 rounded border-gray-300 text-[var(--color-primary)] focus:ring-[var(--color-primary)]"
+                                aria-invalid={errors.acceptTermsOfUse ? 'true' : 'false'}
+                                aria-describedby={errors.acceptTermsOfUse ? 'acceptTermsOfUse-error' : undefined}
+                            />
+                            <span className="text-sm text-gray-700 dark:text-gray-300">
+                                {t.rich('acceptTermsOfUse', {
+                                    link: (chunks) => (
+                                        <Link href="/terms" className="text-[var(--color-primary)] hover:text-[var(--color-primary-dark)]">
+                                            {chunks}
+                                        </Link>
+                                    ),
+                                })}
+                            </span>
+                        </label>
+                        {errors.acceptTermsOfUse && (
+                            <p id="acceptTermsOfUse-error" className="form-error">{errors.acceptTermsOfUse.message}</p>
+                        )}
                     </div>
 
                     <button type="submit" className="form-button mt-6" disabled={isPending}>

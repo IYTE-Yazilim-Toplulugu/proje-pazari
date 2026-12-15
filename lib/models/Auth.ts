@@ -19,6 +19,8 @@ export const RegisterRequestSchema = z.object({
     lastName: z.string(),
     email: z.email(),
     password: z.string().optional(),
+    acceptPrivacyNotice: z.literal(true),
+    acceptTermsOfUse: z.literal(true),
 });
 
 export const RefreshTokenRequestSchema = z.object({
@@ -73,6 +75,8 @@ export const RegisterFormSchema = RegisterRequestSchema.extend({
  */
 export const createRegisterFormSchema = (t: (key: string) => string) =>
     RegisterRequestSchema.extend({
+        acceptPrivacyNotice: z.literal(true, { message: t('errors.acceptPrivacyNoticeRequired') }),
+        acceptTermsOfUse: z.literal(true, { message: t('errors.acceptTermsOfUseRequired') }),
         passwordConfirm: z.string(),
         email: z.email().refine(
             (val) => val.endsWith('@std.iyte.edu.tr') || val.endsWith('@iyte.edu.tr'),

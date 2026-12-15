@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 
@@ -9,14 +9,7 @@ export default function RegisterCompletePage() {
     const searchParams = useSearchParams();
     const [resending, setResending] = useState(false);
     const [resent, setResent] = useState(false);
-    const [email, setEmail] = useState<string | null>(null);
-
-useEffect(() => {
-        const emailParam = searchParams.get('email');
-        if (emailParam) {
-            setEmail(emailParam);
-        }
-    }, [searchParams]);
+    const email = searchParams.get('email');
 
     const handleResend = async () => {
         if (!email) {

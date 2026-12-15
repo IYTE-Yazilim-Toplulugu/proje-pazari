@@ -42,7 +42,7 @@ This project includes comprehensive tests for authentication pages, OAuth flow, 
 
 ### Install Testing Dependencies
 ```bash
-pnpm add -D @testing-library/react @testing-library/jest-dom jest-environment-jsdom
+npm install -D @testing-library/react @testing-library/jest-dom jest-environment-jsdom
 ```
 
 ### Create Jest Configuration
@@ -85,17 +85,17 @@ import '@testing-library/jest-dom'
 
 ### Run all tests
 ```bash
-pnpm test
+npm test
 ```
 
 ### Run tests in watch mode
 ```bash
-pnpm test:watch
+npm run test:watch
 ```
 
 ### Run tests with coverage
 ```bash
-pnpm test:coverage
+npm run test:coverage
 ```
 
 ## Test Coverage Goals

@@ -34,15 +34,9 @@ A modern Next.js frontend application for IYTE Project Marketplace, where studen
 
 Before you begin, ensure you have the following installed:
 
-- **Node.js 20** or higher ([Download](https://nodejs.org/))
-- **pnpm** (recommended) or npm/yarn
+- **Node.js 24** ([Download](https://nodejs.org/))
+- **npm** (the only package manager; `package-lock.json` is the lockfile)
 - **Git** ([Download](https://git-scm.com/))
-
-### Install pnpm
-
-```bash
-npm install -g pnpm
-```
 
 ## 🚀 Getting Started
 
@@ -56,7 +50,7 @@ cd proje-pazari
 ### 2. Install Dependencies
 
 ```bash
-pnpm install
+npm ci
 ```
 
 ### 3. Set Up Environment Variables
@@ -71,7 +65,7 @@ NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ### 4. Run the Development Server
 
 ```bash
-pnpm dev
+npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
@@ -79,8 +73,8 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 ### 5. Build for Production
 
 ```bash
-pnpm build
-pnpm start
+npm run build
+npm run start
 ```
 
 ## 📁 Project Structure
@@ -153,12 +147,12 @@ proje-pazari/
 
 3. **Install dependencies** (if needed):
    ```bash
-   pnpm install
+   npm ci
    ```
 
 4. **Run the dev server**:
    ```bash
-   pnpm dev
+   npm run dev
    ```
 
 5. **Make your changes** following the coding standards
@@ -200,19 +194,15 @@ proje-pazari/
 
 ```bash
 # Development
-pnpm dev          # Start dev server (port 3000)
-pnpm build        # Build for production
-pnpm start        # Start production server
-pnpm lint         # Run ESLint
-pnpm lint:fix     # Fix ESLint issues
+npm run dev          # Start dev server (port 3000)
+npm run build        # Build for production
+npm run start        # Start production server
+npm run lint         # Run ESLint
 
-# Testing (to be added)
-pnpm test         # Run tests
-pnpm test:watch   # Run tests in watch mode
-pnpm test:coverage # Generate coverage report
-
-# Utilities
-pnpm clean        # Clean build artifacts
+# Testing
+npm run test         # Run tests
+npm run test:watch   # Run tests in watch mode
+npm run test:coverage # Generate coverage report
 ```
 
 ## 🔐 Environment Variables
@@ -317,15 +307,15 @@ We'll be adding:
 npx kill-port 3000
 
 # Or use a different port
-PORT=3001 pnpm dev
+PORT=3001 npm run dev
 ```
 
 ### Module Not Found
 
 ```bash
 # Clear node_modules and reinstall
-rm -rf node_modules pnpm-lock.yaml
-pnpm install
+rm -rf node_modules
+npm ci
 ```
 
 ### Build Errors
@@ -333,7 +323,7 @@ pnpm install
 ```bash
 # Clear Next.js cache
 rm -rf .next
-pnpm build
+npm run build
 ```
 
 ### Type Errors
@@ -341,7 +331,7 @@ pnpm build
 Ensure you've installed the missing dependency:
 
 ```bash
-pnpm add react-hook-form @hookform/resolvers
+npm run add react-hook-form @hookform/resolvers
 ```
 
 ## 📖 Additional Resources

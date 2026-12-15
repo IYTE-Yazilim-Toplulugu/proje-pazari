@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import StructuredData from '@/components/seo/StructuredData';
 import ApplicationForm from '@/components/projects/ApplicationForm';
+import ReportContentButton from '@/components/shared/ReportContentButton';
 import { useToast } from '@/lib/hooks/useToast';
 import { useSession } from '@/lib/hooks/authHooks';
 import { useProjectDetail } from '@/lib/hooks/projectHooks';
@@ -137,6 +138,12 @@ export default function ProjectDetailClient({ projectId }: ProjectDetailClientPr
                     <ApplicationForm projectId={projectId} onSuccess={handleApplySuccess} />
                   </div>
                 ) : null}
+              </div>
+            ) : null}
+
+            {!!session?.userId && !isOwner ? (
+              <div className="mt-6 flex justify-end border-t border-gray-200 pt-4 dark:border-gray-700">
+                <ReportContentButton type="PROJECT" id={projectId} ownerId={project.ownerId} />
               </div>
             ) : null}
           </div>

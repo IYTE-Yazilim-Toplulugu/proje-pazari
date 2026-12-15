@@ -13,9 +13,8 @@ export const login = (payload: authModel.LoginRequest) =>
 export const register = (payload: authModel.RegisterRequest) =>
     mutator('/api/v1/auth/register', 'post', apiModel.BasicResponseSchema, { arg: payload });
 
-/** [POST] /api/v1/auth/refresh?refreshToken=... - Refreshes the user session. */
-export const refreshToken = (payload: authModel.RefreshTokenRequest) =>
-    mutator(`/api/v1/auth/refresh?refreshToken=${encodeURIComponent(payload.refreshToken)}`, 'post', apiModel.TokenResponseSchema, { arg: null });
+// Token refresh runs server-side in `refreshSessionAction` (lib/auth/refresh.ts) so the
+// httpOnly refresh token never reaches browser JavaScript.
 
 /** [POST] /api/v1/auth/resend-verification - Resends verification email. */
 export const resendVerificationEmail = (email: string) =>

@@ -1,9 +1,9 @@
 import { z } from 'zod';
 import Cookies from 'js-cookie';
 import { fetcher } from '../base';
-import { refreshToken } from '../auth';
+import { refreshSessionAction } from '../../auth/refresh';
 
-jest.mock('../auth', () => ({ refreshToken: jest.fn() }));
+jest.mock('../../auth/refresh', () => ({ refreshSessionAction: jest.fn() }));
 jest.mock('js-cookie', () => ({ get: jest.fn(), set: jest.fn(), remove: jest.fn() }));
 
 const publicPaths = ['/verify-email', '/reset-password', '/forgot-password', '/terms', '/privacy'];
@@ -32,7 +32,7 @@ describe('guest and expired session handling', () => {
   it.each([...publicPaths, '/my-projects', '/applications', '/admin'])('does not expire or redirect a tokenless guest on %s', async path => {
     window.history.replaceState({}, '', path);
     await expect(fetcher('/api/v1/users/me', z.object({}))).rejects.toThrow('Not authenticated');
-    expect(refreshToken).not.toHaveBeenCalled();
+    expect(refreshSessionAction).not.toHaveBeenCalled();
     expect(dispatch).not.toHaveBeenCalledWith(expect.objectContaining({ type: 'auth:session-expired' }));
     expect(timeout).not.toHaveBeenCalled();
   });
@@ -40,20 +40,35 @@ describe('guest and expired session handling', () => {
   it.each(publicPaths)('clears a failed refresh without redirecting away from %s', async path => {
     window.history.replaceState({}, '', path);
     jest.mocked(Cookies.get).mockReturnValue('expired' as never);
-    jest.mocked(refreshToken).mockRejectedValue(new Error('Refresh rejected'));
+    jest.mocked(refreshSessionAction).mockResolvedValue(null);
     await expect(fetcher('/api/v1/users/me', z.object({}))).rejects.toThrow('Session expired');
     expect(Cookies.remove).toHaveBeenCalledWith('authToken', { path: '/' });
-    expect(Cookies.remove).toHaveBeenCalledWith('refreshToken', { path: '/' });
+    // The httpOnly refresh cookie is cleared by the server action, never from JavaScript.
+    expect(Cookies.remove).not.toHaveBeenCalledWith('refreshToken', expect.anything());
     expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({ type: 'auth:session-expired' }));
     expect(timeout).not.toHaveBeenCalled();
   });
 
-  it('expires a partial session on a protected page and schedules the real login route', async () => {
+  it('expires a session the server cannot refresh on a protected page and schedules the real login route', async () => {
     window.history.replaceState({}, '', '/my-projects');
     jest.mocked(Cookies.get).mockImplementation(((key: string) => key === 'authToken' ? 'stale' : undefined) as typeof Cookies.get);
-    await expect(fetcher('/api/v1/users/me', z.object({}))).rejects.toThrow('Not authenticated');
+    jest.mocked(refreshSessionAction).mockResolvedValue(null);
+    await expect(fetcher('/api/v1/users/me', z.object({}))).rejects.toThrow('Session expired');
     expect(Cookies.remove).toHaveBeenCalledWith('authToken', { path: '/' });
     expect(dispatch).toHaveBeenCalledWith(expect.objectContaining({ type: 'auth:session-expired' }));
     expect(timeout).toHaveBeenCalledWith(expect.any(Function), 1500);
+  });
+
+  it('retries the request with the token returned by the server-side refresh', async () => {
+    window.history.replaceState({}, '', '/my-projects');
+    jest.mocked(Cookies.get).mockReturnValue('stale' as never);
+    jest.mocked(refreshSessionAction).mockResolvedValue({ accessToken: 'fresh' });
+    global.fetch = jest.fn()
+      .mockResolvedValueOnce(unauthorized)
+      .mockResolvedValueOnce({ status: 200, ok: true, json: async () => ({ code: 0, data: {} }) });
+    await expect(fetcher('/api/v1/users/me', z.object({}))).resolves.toBeDefined();
+    const retryHeaders = new Headers((global.fetch as jest.Mock).mock.calls[1][1].headers);
+    expect(retryHeaders.get('Authorization')).toBe('Bearer fresh');
+    expect(Cookies.set).not.toHaveBeenCalled();
   });
 });

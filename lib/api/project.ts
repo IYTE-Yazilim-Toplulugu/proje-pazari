@@ -2,7 +2,8 @@ import { z } from 'zod';
 import { fetcher, mutator } from './base';
 import { MProject, MProjectListResponse, MApplicationSchema } from '@/lib/models';
 import { apiModel } from '@/lib/models';
-import type { Project, ProjectListResponse, ProjectApplicationStatus, ProjectStatus } from '@/lib/models';
+import { CreateProjectResultSchema } from '@/lib/models';
+import type { CreateProjectRequest, Project, ProjectListResponse, ProjectApplicationStatus, ProjectStatus, UpdateProjectRequest } from '@/lib/models';
 
 export interface GetProjectsParams {
   page?: number;
@@ -43,6 +44,36 @@ export async function searchProjects(keyword: string, params?: GetProjectsParams
   return fetcher(
     `/api/v1/search/projects?${queryParams.toString()}`,
     MProjectListResponse,
+  );
+}
+
+/** [POST] /api/v1/projects - Create a project. ownerId is resolved by the backend from the caller. */
+export async function createProject(payload: CreateProjectRequest) {
+  return mutator(
+    '/api/v1/projects',
+    'post',
+    apiModel.DataResponseSchema(CreateProjectResultSchema),
+    { arg: payload },
+  );
+}
+
+/** [PUT] /api/v1/projects/{projectId} - Update a project (owner only). */
+export async function updateProject(projectId: string, payload: UpdateProjectRequest) {
+  return mutator(
+    `/api/v1/projects/${projectId}`,
+    'put',
+    apiModel.DataResponseSchema(MProject),
+    { arg: payload },
+  );
+}
+
+/** [DELETE] /api/v1/projects/{projectId} - Delete a project (owner only). */
+export async function deleteProject(projectId: string) {
+  return mutator(
+    `/api/v1/projects/${projectId}`,
+    'delete',
+    apiModel.BasicResponseSchema,
+    { arg: null },
   );
 }
 

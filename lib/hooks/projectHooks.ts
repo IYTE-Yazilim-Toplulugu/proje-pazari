@@ -4,13 +4,16 @@ import {
   getProject,
   searchProjects,
   applyToProject,
+  createProject,
+  updateProject,
+  deleteProject,
   getProjectApplications,
   withdrawApplication,
   updateProjectApplicationStatus,
   updateProjectStatus,
   type GetProjectsParams,
 } from '@/lib/api';
-import type { ProjectApplicationStatus, ProjectStatus } from '@/lib/models';
+import type { CreateProjectRequest, ProjectApplicationStatus, ProjectStatus, UpdateProjectRequest } from '@/lib/models';
 
 export const PROJECT_KEYS = {
   all: ['projects'] as const,
@@ -61,6 +64,39 @@ export function useProjectApplications(projectId: string, enabled = true) {
     queryKey: [...PROJECT_KEYS.detail(projectId), 'applications'] as const,
     queryFn: () => getProjectApplications(projectId),
     enabled: enabled && !!projectId,
+  });
+}
+
+export function useCreateProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: CreateProjectRequest) => createProject(payload),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: PROJECT_KEYS.lists() });
+    },
+  });
+}
+
+export function useUpdateProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ projectId, payload }: { projectId: string; payload: UpdateProjectRequest }) =>
+      updateProject(projectId, payload),
+    onSuccess: async (_data, { projectId }) => {
+      await queryClient.invalidateQueries({ queryKey: PROJECT_KEYS.detail(projectId) });
+      await queryClient.invalidateQueries({ queryKey: PROJECT_KEYS.lists() });
+    },
+  });
+}
+
+export function useDeleteProject() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (projectId: string) => deleteProject(projectId),
+    onSuccess: async (_data, projectId) => {
+      queryClient.removeQueries({ queryKey: PROJECT_KEYS.detail(projectId) });
+      await queryClient.invalidateQueries({ queryKey: PROJECT_KEYS.lists() });
+    },
   });
 }
 

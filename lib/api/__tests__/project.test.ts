@@ -1,4 +1,4 @@
-import { searchProjects, updateProjectApplicationStatus } from '../project';
+import { createProject, deleteProject, searchProjects, updateProject, updateProjectApplicationStatus } from '../project';
 import { fetcher, mutator } from '../base';
 import { MProjectListResponse, ProjectApplicationStatusEnum } from '@/lib/models';
 
@@ -45,6 +45,75 @@ describe('Project API functions', () => {
         'put',
         expect.any(Object),
         { arg: { status: 'REJECTED', reviewMessage: '' } },
+      );
+      expect(result).toBe(response);
+    });
+  });
+
+  describe('createProject', () => {
+    it('POSTs the payload to /api/v1/projects without ownerId', async () => {
+      const payload = {
+        projectName: 'New Project',
+        description: 'A project description long enough.',
+        summary: 'Short summary',
+        maxTeamSize: 5,
+        requiredSkills: ['TypeScript'],
+        category: 'Web Development',
+      };
+      const response = {
+        code: 2,
+        message: 'Project created successfully',
+        data: { projectId: 'project-123', projectName: 'New Project' },
+      };
+      (mutator as jest.Mock).mockResolvedValue(response);
+
+      const result = await createProject(payload);
+
+      expect(mutator).toHaveBeenCalledWith(
+        '/api/v1/projects',
+        'post',
+        expect.any(Object),
+        { arg: payload },
+      );
+      expect((mutator as jest.Mock).mock.calls[0][3].arg).not.toHaveProperty('ownerId');
+      expect(result).toBe(response);
+    });
+  });
+
+  describe('updateProject', () => {
+    it('PUTs the payload to the project detail endpoint', async () => {
+      const payload = { projectName: 'Renamed Project' };
+      const response = {
+        code: 0,
+        message: 'Project updated successfully',
+        data: { projectId: 'project-123', projectName: 'Renamed Project' },
+      };
+      (mutator as jest.Mock).mockResolvedValue(response);
+
+      const result = await updateProject('project-123', payload);
+
+      expect(mutator).toHaveBeenCalledWith(
+        '/api/v1/projects/project-123',
+        'put',
+        expect.any(Object),
+        { arg: payload },
+      );
+      expect(result).toBe(response);
+    });
+  });
+
+  describe('deleteProject', () => {
+    it('DELETEs the project detail endpoint', async () => {
+      const response = { code: 0, message: 'Project deleted successfully' };
+      (mutator as jest.Mock).mockResolvedValue(response);
+
+      const result = await deleteProject('project-123');
+
+      expect(mutator).toHaveBeenCalledWith(
+        '/api/v1/projects/project-123',
+        'delete',
+        expect.any(Object),
+        { arg: null },
       );
       expect(result).toBe(response);
     });

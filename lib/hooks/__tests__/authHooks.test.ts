@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 
 import { user } from '../../api';
 import { logoutAction } from '../../auth/actions';
-import { useDeleteAccount, useRegister } from '../authHooks';
+import { useDeleteAccount, useLogout, useRegister } from '../authHooks';
 import { useApiError } from '../useApiError';
 
 jest.mock('../../api', () => ({
@@ -35,10 +35,6 @@ jest.mock('next/navigation', () => ({
     useRouter: jest.fn(),
 }));
 
-jest.mock('next-intl', () => ({
-    useLocale: jest.fn(() => 'tr'),
-}));
-
 const registerMock = jest.requireMock('../../api').auth.register as jest.Mock;
 const deleteUserMock = user.deleteUser as jest.Mock;
 const logoutActionMock = logoutAction as jest.Mock;
@@ -58,6 +54,31 @@ const createWrapper = () => {
 
     return { queryClient, wrapper };
 };
+
+describe('useLogout', () => {
+    const push = jest.fn();
+
+    beforeEach(() => {
+        jest.clearAllMocks();
+        useRouterMock.mockReturnValue({ push });
+        logoutActionMock.mockResolvedValue(undefined);
+    });
+
+    it('redirects to the unprefixed login route on success', async () => {
+        const { queryClient, wrapper } = createWrapper();
+        queryClient.setQueryData(['session'], { id: 'user-1' });
+
+        const { result } = renderHook(() => useLogout(), { wrapper });
+
+        await act(async () => {
+            await result.current.mutateAsync();
+        });
+
+        expect(logoutActionMock).toHaveBeenCalled();
+        expect(queryClient.getQueryData(['session'])).toBeNull();
+        expect(push).toHaveBeenCalledWith('/login');
+    });
+});
 
 describe('useDeleteAccount', () => {
     const handleError = jest.fn();
@@ -84,7 +105,7 @@ describe('useDeleteAccount', () => {
         expect(deleteUserMock).toHaveBeenCalled();
         expect(clearSpy).toHaveBeenCalled();
         expect(logoutActionMock).toHaveBeenCalled();
-        expect(push).toHaveBeenCalledWith('/tr/login');
+        expect(push).toHaveBeenCalledWith('/login');
         expect(handleError).not.toHaveBeenCalled();
     });
 
@@ -150,7 +171,7 @@ describe('useRegister', () => {
         expect(alertSpy).toHaveBeenCalledWith(
             'Registration successful! Please check your email to verify your account.'
         );
-        expect(push).toHaveBeenCalledWith('/tr/register/complete?email=ada%40std.iyte.edu.tr');
+        expect(push).toHaveBeenCalledWith('/register/complete?email=ada%40std.iyte.edu.tr');
     });
 
     it('treats code 2 as a normal successful registration and does not redirect to verification', async () => {
@@ -181,7 +202,7 @@ describe('useRegister', () => {
         expect(alertSpy).toHaveBeenCalledWith(
             'Registration successful! Please check your email to verify your account.'
         );
-        expect(push).toHaveBeenCalledWith('/tr/login');
+        expect(push).toHaveBeenCalledWith('/login');
         expect(push).not.toHaveBeenCalledWith(
             expect.stringContaining('/register/complete')
         );

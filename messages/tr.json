@@ -309,6 +309,21 @@
       }
     }
   },
+  "reportContent": {
+    "button": "Şikâyet et",
+    "title": "İçeriği şikâyet et",
+    "description": "Bu içeriği neden şikâyet ettiğinizi seçin.",
+    "reasonLabel": "Şikâyet nedeni",
+    "reasons": {
+      "SPAM": "Spam",
+      "INAPPROPRIATE": "Uygunsuz içerik",
+      "OFFENSIVE": "Saldırgan içerik"
+    },
+    "submit": "Şikâyeti Gönder",
+    "submitting": "Gönderiliyor...",
+    "successTitle": "Şikâyet gönderildi",
+    "successDescription": "Şikâyetiniz alındı. Teşekkür ederiz."
+  },
   "errors": {
     "required": "Bu alan zorunludur",
     "invalidEmail": "Geçersiz e-posta adresi",

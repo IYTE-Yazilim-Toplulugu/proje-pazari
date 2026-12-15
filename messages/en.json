@@ -309,6 +309,21 @@
       }
     }
   },
+  "reportContent": {
+    "button": "Report",
+    "title": "Report content",
+    "description": "Choose why you are reporting this content.",
+    "reasonLabel": "Reason for report",
+    "reasons": {
+      "SPAM": "Spam",
+      "INAPPROPRIATE": "Inappropriate content",
+      "OFFENSIVE": "Offensive content"
+    },
+    "submit": "Submit report",
+    "submitting": "Submitting...",
+    "successTitle": "Report submitted",
+    "successDescription": "Your report has been received. Thank you."
+  },
   "errors": {
     "required": "This field is required",
     "invalidEmail": "Invalid email address",

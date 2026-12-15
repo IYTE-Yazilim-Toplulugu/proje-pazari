@@ -70,8 +70,12 @@
       "signIn": "Giriş yapın",
       "createAccount": "Hesap Oluştur",
       "loginLink": "Buradan giriş yapın",
+      "acceptPrivacyNotice": "<link>Aydınlatma Metni</link>'ni okudum",
+      "acceptTermsOfUse": "<link>Kullanım Koşulları</link>'nı kabul ediyorum",
       "errors": {
         "generic": "Beklenmedik bir hata oluştu. Lütfen tekrar deneyin.",
+        "acceptPrivacyNoticeRequired": "Kayda devam etmek için Aydınlatma Metni'ni okuduğunuzu onaylamalısınız",
+        "acceptTermsOfUseRequired": "Kayda devam etmek için Kullanım Koşulları'nı kabul etmelisiniz",
         "passwordMismatch": "Şifreler eşleşmiyor",
         "invalidEmailDomain": "Yalnızca @std.iyte.edu.tr veya @iyte.edu.tr e-posta adresleri kabul edilmektedir",
         "passwordMin": "Şifre en az 8 karakter olmalıdır",

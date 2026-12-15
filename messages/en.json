@@ -70,8 +70,12 @@
       "signIn": "Sign in",
       "createAccount": "Create Account",
       "loginLink": "Login here",
+      "acceptPrivacyNotice": "I have read the <link>Privacy Notice</link>",
+      "acceptTermsOfUse": "I agree to the <link>Terms of Use</link>",
       "errors": {
         "generic": "An unexpected error occurred. Please try again.",
+        "acceptPrivacyNoticeRequired": "You must confirm that you have read the Privacy Notice to continue",
+        "acceptTermsOfUseRequired": "You must accept the Terms of Use to continue",
         "passwordMismatch": "Passwords do not match",
         "invalidEmailDomain": "Only @std.iyte.edu.tr or @iyte.edu.tr email addresses are allowed",
         "passwordMin": "Password must be at least 8 characters",

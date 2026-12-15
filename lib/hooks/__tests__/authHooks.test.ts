@@ -138,6 +138,8 @@ describe('useRegister', () => {
                 lastName: 'Lovelace',
                 email: 'ada@std.iyte.edu.tr',
                 password: 'Password123!',
+                acceptPrivacyNotice: true,
+                acceptTermsOfUse: true,
             });
         });
 
@@ -146,6 +148,8 @@ describe('useRegister', () => {
             lastName: 'Lovelace',
             email: 'ada@std.iyte.edu.tr',
             password: 'Password123!',
+            acceptPrivacyNotice: true,
+            acceptTermsOfUse: true,
         });
         expect(alertSpy).toHaveBeenCalledWith(
             'Registration successful! Please check your email to verify your account.'
@@ -169,6 +173,8 @@ describe('useRegister', () => {
                 lastName: 'Lovelace',
                 email: 'ada@std.iyte.edu.tr',
                 password: 'Password123!',
+                acceptPrivacyNotice: true,
+                acceptTermsOfUse: true,
             });
         });
 
@@ -177,6 +183,8 @@ describe('useRegister', () => {
             lastName: 'Lovelace',
             email: 'ada@std.iyte.edu.tr',
             password: 'Password123!',
+            acceptPrivacyNotice: true,
+            acceptTermsOfUse: true,
         });
         expect(alertSpy).toHaveBeenCalledWith(
             'Registration successful! Please check your email to verify your account.'
@@ -200,6 +208,8 @@ describe('useRegister', () => {
                 lastName: 'Lovelace',
                 email: 'ada@std.iyte.edu.tr',
                 password: 'Password123!',
+                acceptPrivacyNotice: true,
+                acceptTermsOfUse: true,
             }).catch(() => undefined);
         });
 
@@ -208,6 +218,8 @@ describe('useRegister', () => {
             lastName: 'Lovelace',
             email: 'ada@std.iyte.edu.tr',
             password: 'Password123!',
+            acceptPrivacyNotice: true,
+            acceptTermsOfUse: true,
         });
         expect(push).not.toHaveBeenCalled();
         expect(alertSpy).not.toHaveBeenCalled();

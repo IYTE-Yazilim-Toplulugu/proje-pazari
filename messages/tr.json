@@ -23,6 +23,11 @@
     "sessionExpiredTitle": "Oturum Süresi Doldu",
     "sessionExpiredDesc": "Oturumunuz sona erdi. Giriş sayfasına yönlendiriliyorsunuz..."
   },
+  "notFound": {
+    "title": "Sayfa Bulunamadı",
+    "description": "Aradığınız sayfa bulunamadı veya taşınmış olabilir.",
+    "homeLink": "Ana sayfaya dön"
+  },
   "nav": {
     "projectMarket": "Proje Pazarı",
     "home": "Ana Sayfa",

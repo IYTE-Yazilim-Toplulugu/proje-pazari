@@ -1,5 +1,4 @@
 import { useRouter } from 'next/navigation';
-import { useLocale } from 'next-intl';
 
 import { ZodError } from 'zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
@@ -77,14 +76,13 @@ export const useLogin = () => {
 export const useLogout = () => {
     const queryClient = useQueryClient();
     const router = useRouter();
-    const locale = useLocale();
 
     return useMutation({
         mutationFn: logoutAction,
         onSuccess: () => {
             // Update the UI instantly and redirect
             queryClient.setQueryData(SESSION_QUERY_KEY, null);
-            router.push(`/${locale}/login`);
+            router.push('/login');
         },
         onError: (error: Error) => {
             console.error('Logout failed:', error.message);
@@ -95,7 +93,7 @@ export const useLogout = () => {
 /**
  * Hook to delete the authenticated user's account.
  * On success, reuses the logout mutation to clear auth cookies, drop the
- * cached session/user data, and perform a locale-aware redirect to login.
+ * cached session/user data, and redirect to login.
  */
 export const useDeleteAccount = () => {
     const queryClient = useQueryClient();
@@ -199,17 +197,16 @@ export const useResendVerificationEmail = () => {
 /** Hook for user registration. */
 export const useRegister = () => {
     const router = useRouter();
-    const locale = useLocale();
     return useMutation({
         mutationFn: (payload: authModel.RegisterRequest) => auth.register(payload),
         onSuccess: (result, variables) => {
             alert('Registration successful! Please check your email to verify your account.');
             if (result.code === apiModel.ResponseCodeSchema.enum.REGISTERED_NEEDS_VERIFICATION) {
-                router.push(`/${locale}/register/complete?email=${encodeURIComponent(variables.email)}`);
+                router.push(`/register/complete?email=${encodeURIComponent(variables.email)}`);
                 return;
             }
 
-            router.push(`/${locale}/login`);
+            router.push('/login');
         },
     });
 };

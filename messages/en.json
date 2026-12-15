@@ -23,6 +23,11 @@
     "sessionExpiredTitle": "Session Expired",
     "sessionExpiredDesc": "Your session has expired. Redirecting to login..."
   },
+  "notFound": {
+    "title": "Page Not Found",
+    "description": "The page you are looking for could not be found or may have been moved.",
+    "homeLink": "Go back home"
+  },
   "nav": {
     "projectMarket": "Project Market",
     "home": "Home",

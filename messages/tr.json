@@ -359,5 +359,27 @@
     "title_template": "%s | IYTE Proje Pazarı",
     "description": "İzmir Yüksek Teknoloji Enstitüsü öğrencilerinin projeler üzerinde işbirliği yapabileceği platform",
     "siteName": "IYTE Proje Pazarı"
+  },
+  "legal": {
+    "privacy": {
+      "title": "Gizlilik Politikası",
+      "intro": "ProjePazarı olarak kullanıcılarımızın gizliliğine önem veriyoruz. Kişisel verileriniz yalnızca hizmetlerimizi sunmak amacıyla kullanılmaktadır.",
+      "section1Title": "Toplanan Veriler",
+      "section1Body": "Ad, soyad, e-posta adresi gibi temel kimlik bilgileri ile platform kullanım verileri toplanmaktadır.",
+      "section2Title": "Veri Kullanımı",
+      "section2Body": "Toplanan veriler; hesap yönetimi, proje eşleştirme ve platform iyileştirme amacıyla kullanılır. Üçüncü taraflarla paylaşılmaz.",
+      "section3Title": "İletişim",
+      "section3Body": "Gizlilik ile ilgili sorularınız için bizimle iletişime geçebilirsiniz."
+    },
+    "terms": {
+      "title": "Kullanım Şartları",
+      "intro": "ProjePazarı platformunu kullanarak aşağıdaki koşulları kabul etmiş sayılırsınız.",
+      "section1Title": "Kullanıcı Sorumlulukları",
+      "section1Body": "Kullanıcılar, platforma yükledikleri içeriklerin doğruluğundan ve yasallığından sorumludur. Yanıltıcı bilgi paylaşmak yasaktır.",
+      "section2Title": "Proje Kuralları",
+      "section2Body": "Projeler gerçek ve uygulanabilir olmalıdır. Uygunsuz içerik barındıran projeler kaldırılacaktır.",
+      "section3Title": "Değişiklikler",
+      "section3Body": "Bu şartlar önceden bildirim yapılmaksızın güncellenebilir. Güncel versiyonu takip etmeniz önerilir."
+    }
   }
 }

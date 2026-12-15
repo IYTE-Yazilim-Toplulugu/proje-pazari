@@ -359,5 +359,27 @@
     "title_template": "%s | IYTE Project Market",
     "description": "A platform for Izmir Institute of Technology students to collaborate on projects",
     "siteName": "IYTE Project Market"
+  },
+  "legal": {
+    "privacy": {
+      "title": "Privacy Policy",
+      "intro": "As ProjePazarı, we value the privacy of our users. Your personal data is used solely to provide our services.",
+      "section1Title": "Data Collected",
+      "section1Body": "Basic identity information such as name, surname and email address, along with platform usage data, is collected.",
+      "section2Title": "Use of Data",
+      "section2Body": "The collected data is used for account management, project matching and platform improvement. It is not shared with third parties.",
+      "section3Title": "Contact",
+      "section3Body": "You can contact us with any questions regarding privacy."
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "intro": "By using the ProjePazarı platform, you are deemed to have accepted the following terms.",
+      "section1Title": "User Responsibilities",
+      "section1Body": "Users are responsible for the accuracy and legality of the content they upload to the platform. Sharing misleading information is prohibited.",
+      "section2Title": "Project Rules",
+      "section2Body": "Projects must be real and feasible. Projects containing inappropriate content will be removed.",
+      "section3Title": "Changes",
+      "section3Body": "These terms may be updated without prior notice. It is recommended that you follow the current version."
+    }
   }
 }

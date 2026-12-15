@@ -213,7 +213,8 @@
     },
     "myProjects": {
       "title": "My Projects",
-      "empty": "You haven't created any projects yet."
+      "empty": "You haven't created any projects yet.",
+      "create": "New Project"
     },
     "form": {
       "createTitle": "Create a new project",

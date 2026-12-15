@@ -213,7 +213,8 @@
     },
     "myProjects": {
       "title": "Projelerim",
-      "empty": "Henüz hiç proje oluşturmadınız."
+      "empty": "Henüz hiç proje oluşturmadınız.",
+      "create": "Yeni Proje"
     },
     "form": {
       "createTitle": "Yeni proje oluştur",

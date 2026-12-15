@@ -7,7 +7,17 @@ import type { ZodObject, ZodRawShape } from 'zod';
 
 import openapi from '../openapi.json';
 import { BasicResponseSchema, RefreshResultSchema } from '../../models/Api';
-import { FeatureFlagSchema } from '../../models/Admin';
+import {
+    FeatureFlagSchema,
+    FlaggedContentSchema,
+    PagedFlaggedContentSchema,
+    PagedProjectAdminSchema,
+    PagedUserAdminSchema,
+    ProjectAdminSchema,
+    ReviewFlaggedContentRequestSchema,
+    UpdateUserRequestSchema,
+    UserAdminSchema,
+} from '../../models/Admin';
 import { MApplicationMessage, MApplicationMessagePage } from '../../models/Chat';
 import { MApplicationSchema, MProject, MProjectListResponse } from '../../models/Project';
 import { MUserSchema } from '../../models/User';
@@ -23,6 +33,14 @@ const pairs: Array<[string, string, ZodObject<ZodRawShape>, string[]]> = [
     // role comes from the token (RefreshTokenResult), not from the profile endpoint
     ['MUserSchema', 'UserProfileDTO', MUserSchema, ['role']],
     ['FeatureFlagSchema', 'FeatureFlagDTO', FeatureFlagSchema, []],
+    ['FlaggedContentSchema', 'FlaggedContentDTO', FlaggedContentSchema, []],
+    ['PagedFlaggedContentSchema', 'PagedResponseFlaggedContentDTO', PagedFlaggedContentSchema, []],
+    ['ReviewFlaggedContentRequestSchema', 'ReviewFlaggedContentRequest', ReviewFlaggedContentRequestSchema, []],
+    ['UserAdminSchema', 'UserAdminDTO', UserAdminSchema, []],
+    ['PagedUserAdminSchema', 'PagedResponseUserAdminDTO', PagedUserAdminSchema, []],
+    ['UpdateUserRequestSchema', 'UpdateUserRequest', UpdateUserRequestSchema, []],
+    ['ProjectAdminSchema', 'ProjectAdminDTO', ProjectAdminSchema, []],
+    ['PagedProjectAdminSchema', 'PagedResponseProjectAdminDTO', PagedProjectAdminSchema, []],
     ['MApplicationMessage', 'ApplicationMessageDto', MApplicationMessage, []],
     ['MApplicationMessagePage', 'PagedResponseApplicationMessageDto', MApplicationMessagePage, []],
     ['RefreshResultSchema', 'RefreshTokenResult', RefreshResultSchema, []],

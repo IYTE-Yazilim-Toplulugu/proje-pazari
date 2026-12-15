@@ -1,45 +1,26 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { useAuth } from '@/lib/contexts/AuthContext';
 import { PermissionSchema } from '@/lib/models/Auth';
-import { useFeatures, useChangeFeature } from '@/lib/hooks/adminHooks';
 import { useTranslations } from 'next-intl';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import FeatureFlagsPanel from '@/components/admin/FeatureFlagsPanel';
+import FlaggedContentPanel from '@/components/admin/FlaggedContentPanel';
+import AdminUsersPanel from '@/components/admin/AdminUsersPanel';
+import AdminProjectsPanel from '@/components/admin/AdminProjectsPanel';
 
-// A simple component for the toggle switch
-const FeatureToggle = ({ featureKey, isEnabled, onToggle, isChanging }: {
-    featureKey: string;
-    isEnabled: boolean;
-    onToggle: (key: string, enabled: boolean) => void;
-    isChanging: boolean;
-}) => {
-    const t = useTranslations('admin');
-    return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0.5rem', borderBottom: '1px solid #eee' }}>
-        <span>{featureKey}</span>
-        <button
-            onClick={() => onToggle(featureKey, !isEnabled)}
-            disabled={isChanging}
-            style={{
-                padding: '0.5rem 1rem',
-                cursor: 'pointer',
-                backgroundColor: isEnabled ? '#48bb78' : '#f56565',
-                color: 'white',
-                border: 'none',
-            borderRadius: '4px',
-        }}
-    >
-        {isChanging ? t('updating') : (isEnabled ? t('enabled') : t('disabled'))}
-    </button>
-</div>
-);
-}
+const TAB_FEATURE_FLAGS = 'feature-flags';
+const TAB_FLAGGED = 'flagged-content';
+const TAB_USERS = 'users';
+const TAB_PROJECTS = 'projects';
 
 export default function AdminPage() {
     const t = useTranslations('admin');
     const { hasPermission, isLoading: isAuthLoading } = useAuth();
     const router = useRouter();
+    const [activeTab, setActiveTab] = useState(TAB_FEATURE_FLAGS);
 
     // 1. Protection Logic: Check for permission on component mount
     useEffect(() => {
@@ -48,10 +29,6 @@ export default function AdminPage() {
             router.replace('/login');
         }
     }, [isAuthLoading, hasPermission, router]);
-
-    // 2. Data Fetching and Mutations
-    const { data: features, isLoading: isFeaturesLoading, error } = useFeatures();
-    const { mutate: changeFeature, isPending: isChangingFeature } = useChangeFeature();
 
     // Show a loading screen while checking permissions
     if (isAuthLoading || !hasPermission(PermissionSchema.enum.AdminPanel)) {
@@ -64,30 +41,39 @@ export default function AdminPage() {
         );
     }
 
-    // 3. Render the main page content
+    // 2. Render the tabbed admin content. Only the active panel is mounted,
+    // so inactive tabs do not fire their list queries.
     return (
         <>
-            <main style={{ maxWidth: '800px', margin: '2rem auto', padding: '0 1rem' }}>
-                <h1>{t('featureFlags')}</h1>
+            <main style={{ maxWidth: '1100px', margin: '2rem auto', padding: '0 1rem' }}>
+                <h1>{t('title')}</h1>
 
-                {isFeaturesLoading && <p>{t('loadingFeatures')}</p>}
-                {error && <p style={{ color: 'red' }}>{t('errorFetching', { message: error.message })}</p>}
+                <Tabs
+                    value={activeTab}
+                    onValueChange={(value) => {
+                        if (value) setActiveTab(value);
+                    }}
+                >
+                    <TabsList aria-label={t('tabsLabel')}>
+                        <TabsTrigger value={TAB_FEATURE_FLAGS}>{t('tabs.featureFlags')}</TabsTrigger>
+                        <TabsTrigger value={TAB_FLAGGED}>{t('flagged.title')}</TabsTrigger>
+                        <TabsTrigger value={TAB_USERS}>{t('users.title')}</TabsTrigger>
+                        <TabsTrigger value={TAB_PROJECTS}>{t('projects.title')}</TabsTrigger>
+                    </TabsList>
 
-                {features && (
-                    <div style={{ border: '1px solid #ddd', borderRadius: '8px' }}>
-                        {features.map((flag) => (
-                            <FeatureToggle
-                                key={flag.flagKey}
-                                featureKey={flag.flagKey ?? ''}
-                                isEnabled={flag.enabled ?? false}
-                                onToggle={(featureKey, newEnabledState) => {
-                                    changeFeature({ key: featureKey, enabled: newEnabledState });
-                                }}
-                                isChanging={isChangingFeature}
-                            />
-                        ))}
-                    </div>
-                )}
+                    <TabsContent value={TAB_FEATURE_FLAGS}>
+                        {activeTab === TAB_FEATURE_FLAGS && <FeatureFlagsPanel />}
+                    </TabsContent>
+                    <TabsContent value={TAB_FLAGGED}>
+                        {activeTab === TAB_FLAGGED && <FlaggedContentPanel />}
+                    </TabsContent>
+                    <TabsContent value={TAB_USERS}>
+                        {activeTab === TAB_USERS && <AdminUsersPanel />}
+                    </TabsContent>
+                    <TabsContent value={TAB_PROJECTS}>
+                        {activeTab === TAB_PROJECTS && <AdminProjectsPanel />}
+                    </TabsContent>
+                </Tabs>
             </main>
         </>
     );
